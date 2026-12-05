@@ -1,4 +1,4 @@
-const { chapters, projects } = window.portfolio;
+const { chapters, projects, galleryPreviews = {} } = window.portfolio;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const hero = document.querySelector(".hero-frame");
@@ -34,6 +34,15 @@ function cover(project, source = project.thumbnail ?? project.cover, loading = "
     return `<img src="${source}" loading="${loading}" decoding="async" alt="${project.coverAlt}">`;
   }
   return `<span aria-hidden="true" class="cover-art" data-art="${project.id}" style="--art-color:${project.color};--art-bg:${project.background}"></span>`;
+}
+
+function galleryImage(source, caption) {
+  const preview = galleryPreviews[source];
+  const dimensions = preview ? ` width="${preview[3]}" height="${preview[4]}"` : "";
+  const image = `<img src="${source}" alt="${caption}" loading="lazy" decoding="async"${dimensions}>`;
+  if (!preview) return image;
+  const [mobile, mobileWidth, mobileHeight, width] = preview;
+  return `<picture><source media="(max-width: 650px)" srcset="${mobile} ${mobileWidth}w, ${source} ${width}w" sizes="calc(100vw - 32px)" width="${mobileWidth}" height="${mobileHeight}">${image}</picture>`;
 }
 
 function selectChapter(id) {
@@ -123,7 +132,7 @@ function renderCase(project) {
   const galleryOffset = project.coverReady ? 1 : 0;
   const gallery = activeGallery.slice(galleryOffset).map(([source, caption, , heading], index) => `
     ${heading ? `<h4 class="case-gallery-heading">${heading}</h4>` : ""}
-    <figure><button type="button" data-image="${index + galleryOffset}" aria-label="放大图片：${caption}"><img src="${source}" alt="${caption}" loading="lazy" decoding="async"></button><figcaption>${caption}</figcaption></figure>
+    <figure><button type="button" data-image="${index + galleryOffset}" aria-label="放大图片：${caption}">${galleryImage(source, caption)}</button><figcaption>${caption}</figcaption></figure>
   `).join("");
   const captions = project.gallery.map((image) => `<li>${image[1]}</li>`).join("");
   return `
