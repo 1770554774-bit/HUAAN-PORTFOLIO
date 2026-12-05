@@ -290,7 +290,7 @@ window.portfolio = {
       id: "transsion",
       thumbnail: "assets/transsion/brand-applications-thumb.webp",
       carouselCover: "assets/transsion/brand-applications-slide.webp",
-      carouselVideo: "assets/transsion/logo-motion-preview.mp4",
+      carouselVideo: "assets/transsion/logo-motion-intro.mp4",
       name: "Transsion",
       chinese: "传音集团视觉识别系统升级",
       chapter: "brand",

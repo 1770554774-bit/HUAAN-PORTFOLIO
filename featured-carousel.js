@@ -3,11 +3,12 @@
   const controls = carousel.querySelector(".featured-controls");
   const { projects } = window.portfolio;
   const picks = [
-    "t33", "navee-ut5", "syinix", "transsion",
+    "transsion", "t33", "navee-ut5", "syinix",
     "navee", "china-resources-tower", "t33-exhibition", "t33-wayfinding"
   ];
   const featured = picks.map((id) => projects.find((project) => project.id === id));
   const rotationInterval = 3000;
+  const videoInterval = 5000;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let inView = false;
   let active = 0;
@@ -111,8 +112,7 @@
     } finally {
       switching = false;
       if (requested !== active) select(requested);
-      else if (transitionStartedAt === undefined) schedule();
-      else schedule(Math.max(0, rotationInterval - (performance.now() - transitionStartedAt)));
+      else schedule(transitionStartedAt === undefined ? 0 : performance.now() - transitionStartedAt);
     }
   }
 
@@ -131,15 +131,16 @@
     if (video.paused && !video.ended) video.play().catch(() => {});
   }
 
-  function schedule(delay = rotationInterval) {
+  function schedule(elapsed = 0) {
     clearTimeout(timer);
     syncVideo();
     const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
     if (switching || !inView || document.hidden || reducedMotion.matches || focused) return;
     const next = (active + 1) % slides.length;
+    const interval = active === videoIndex ? videoInterval : rotationInterval;
     slides[next].firstElementChild.loading = "eager";
     if (next === videoIndex) prepareVideo();
-    timer = setTimeout(() => select(next), delay);
+    timer = setTimeout(() => select(next), Math.max(0, interval - elapsed));
   }
 
   carousel.addEventListener("focusin", () => schedule());
