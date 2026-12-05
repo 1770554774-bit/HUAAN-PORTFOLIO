@@ -65,6 +65,10 @@ window.portfolio = {
   projects: [
     {
       id: "navee-ut5",
+      caseVideo: {
+        source: "assets/ut5/launch-clip.mp4",
+        title: "UT5 Series 视频片段"
+      },
       thumbnail: "assets/ut5/launch-title-thumb.webp",
       carouselCover: "assets/ut5/launch-title-slide.webp",
       name: "UT5 Series",
