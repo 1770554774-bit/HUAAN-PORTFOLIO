@@ -145,6 +145,13 @@ function renderCase(project) {
       : `<div class="project-visual">${cover(project)}</div>`}
     <div class="project-description"><h3>项目概览</h3><div><p>${project.description}</p><p>${project.approach}</p>
     ${project.url ? `<a class="case-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${project.linkLabel}</a>` : ""}</div></div>
+    ${project.caseVideo ? `<section class="case-gallery" aria-labelledby="case-video-title">
+      <h3 id="case-video-title">${project.caseVideo.title}</h3>
+      <video class="case-video" controls playsinline preload="none" poster="${project.carouselCover ?? project.cover}" aria-labelledby="case-video-title">
+        <source src="${project.caseVideo.source}" type="video/mp4">
+        <a href="${project.caseVideo.source}">打开视频</a>
+      </video>
+    </section>` : ""}
     ${gallery
       ? `<section class="case-gallery"><h3>项目图版</h3>${gallery}</section>`
       : captions ? `<section class="case-gallery"><h3>项目内容</h3><ul>${captions}</ul></section>` : ""}
@@ -170,6 +177,7 @@ function renderLaunchSeries() {
 }
 
 function showProject(project) {
+  content.querySelector(".case-video")?.pause();
   activeProject = project;
   activeGallery = [];
   content.innerHTML = project === launchSeries ? renderLaunchSeries() : renderCase(project);
@@ -186,6 +194,7 @@ function syncRoute() {
   if (project && project !== activeProject) showProject(project);
   if (!project && detail.open) {
     if (lightbox.open) lightbox.close();
+    content.querySelector(".case-video")?.pause();
     detail.close();
     activeProject = undefined;
     document.body.classList.remove("dialog-open");

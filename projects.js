@@ -291,6 +291,10 @@ window.portfolio = {
       thumbnail: "assets/transsion/brand-applications-thumb.webp",
       carouselCover: "assets/transsion/brand-applications-slide.webp",
       carouselVideo: "assets/transsion/logo-motion-intro.mp4",
+      caseVideo: {
+        source: "assets/transsion/brand-upgrade-film.mp4",
+        title: "传音品牌视觉升级｜迈向美好的阶梯，共筑未来"
+      },
       name: "Transsion",
       chinese: "传音集团视觉识别系统升级",
       chapter: "brand",

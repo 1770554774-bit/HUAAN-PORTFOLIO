@@ -209,6 +209,7 @@ section[id]{scroll-margin-top:16px}
 .case-gallery{display:grid;gap:16px;margin-bottom:55px}
 .case-gallery button{display:block;width:100%;padding:0;border:0;background:var(--bg)}
 .case-gallery img{max-height:82svh;object-fit:contain}
+.case-video{display:block;width:100%;aspect-ratio:16/9;max-height:82svh;object-fit:contain;background:var(--bg)}
 .case-gallery-heading{margin:clamp(22px,4vw,54px) 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:1.0625rem}
 .case-gallery figcaption{font-size:14px;color:var(--muted);padding-top:10px}
 .case-gallery li{padding-block:8px;color:var(--muted)}
