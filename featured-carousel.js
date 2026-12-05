@@ -1,18 +1,15 @@
 {
   const carousel = document.querySelector(".featured-carousel");
   const controls = carousel.querySelector(".featured-controls");
-  const rotation = carousel.querySelector(".featured-rotation");
   const { projects } = window.portfolio;
   const picks = [
-    "navee-ut5", "t33", "syinix", "transsion",
+    "t33", "navee-ut5", "syinix", "transsion",
     "navee", "china-resources-tower", "t33-exhibition", "t33-wayfinding"
   ];
   const featured = picks.map((id) => projects.find((project) => project.id === id));
   const rotationInterval = 3000;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let inView = false;
-  let paused = reducedMotion.matches;
-  let restartWithFocus = false;
   let active = 0;
   let requested = 0;
   let switching = false;
@@ -42,7 +39,7 @@
     button.setAttribute("aria-pressed", index === 0);
     button.append(document.createElement("span"));
     button.addEventListener("click", () => select(index));
-    controls.insertBefore(button, rotation);
+    controls.append(button);
     return button;
   });
 
@@ -104,31 +101,13 @@
   function schedule(delay = rotationInterval) {
     clearTimeout(timer);
     const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
-    const explicitlyRestarted = restartWithFocus && document.activeElement === rotation;
-    if (switching || !inView || document.hidden || paused || (focused && !explicitlyRestarted)) return;
+    if (switching || !inView || document.hidden || reducedMotion.matches || focused) return;
     timer = setTimeout(() => select((active + 1) % slides.length), delay);
   }
 
-  function updateRotation() {
-    rotation.dataset.paused = paused;
-    rotation.setAttribute("aria-label", paused ? "继续轮播" : "暂停轮播");
-    schedule();
-  }
-
-  rotation.addEventListener("click", () => {
-    paused = !paused;
-    restartWithFocus = !paused;
-    updateRotation();
-  });
   carousel.addEventListener("focusin", () => schedule());
-  carousel.addEventListener("focusout", () => {
-    restartWithFocus = false;
-    queueMicrotask(schedule);
-  });
-  reducedMotion.addEventListener("change", (event) => {
-    paused = event.matches;
-    updateRotation();
-  });
+  carousel.addEventListener("focusout", () => queueMicrotask(schedule));
+  reducedMotion.addEventListener("change", () => schedule());
   document.addEventListener("visibilitychange", () => schedule());
 
   if ("IntersectionObserver" in window) {
@@ -140,5 +119,5 @@
     inView = true;
   }
   controls.hidden = false;
-  updateRotation();
+  schedule();
 }

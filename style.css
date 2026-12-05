@@ -335,5 +335,3 @@ section.featured-carousel{position:relative;overflow:hidden;isolation:isolate;as
 .featured-step span{width:18px;height:2px;border-radius:1px;background:currentColor;opacity:.55;transition:width .24s var(--ease),opacity .24s var(--ease),background-color .24s var(--ease)}
 .featured-step:hover span,.featured-step[aria-pressed=true] span{opacity:1}
 .featured-step[aria-pressed=true] span{width:25px;background:var(--accent)}
-.featured-rotation span{width:9px;height:11px;border-inline:2px solid currentColor}
-.featured-rotation[data-paused=true] span{width:0;height:0;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}
