@@ -278,7 +278,7 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
       observer.unobserve(entry.target);
     });
   }, { threshold: .09 });
-  document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  document.querySelectorAll(".reveal, .reveal-text").forEach((element) => observer.observe(element));
 }
 hero.addEventListener("pointermove", (event) => {
   if (reduceMotion.matches || !finePointer.matches) return;
