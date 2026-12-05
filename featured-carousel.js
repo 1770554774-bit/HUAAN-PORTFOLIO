@@ -15,8 +15,7 @@
   let requested = 0;
   let switching = false;
   let timer;
-  let video;
-  const videoIndex = featured.findIndex((project) => project.carouselVideo);
+  const videos = new Map();
 
   const slides = featured.map((project, index) => {
     const link = document.createElement("a");
@@ -30,8 +29,9 @@
     image.loading = "lazy";
     image.decoding = "async";
     link.append(image);
-    if (index === videoIndex) {
-      video = document.createElement("video");
+    if (project.carouselVideo) {
+      const video = document.createElement("video");
+      videos.set(index, video);
       video.className = "featured-video";
       video.muted = true;
       video.playsInline = true;
@@ -76,9 +76,11 @@
       if (requested !== index) return;
 
       const outgoing = slides[active];
+      const outgoingVideo = videos.get(active);
       const direction = index === (active + 1) % slides.length || index > active ? 1 : -1;
       selectors[active].setAttribute("aria-pressed", "false");
       outgoing.inert = true;
+      outgoingVideo?.pause();
       active = index;
       incoming.classList.add("is-entering");
       incoming.hidden = false;
@@ -102,9 +104,9 @@
         outgoing.hidden = true;
         outgoing.inert = false;
         incoming.classList.remove("is-entering");
-        if (video && outgoing === slides[videoIndex]) {
-          if (video.currentTime) video.currentTime = 0;
-          video.classList.remove("is-playing");
+        if (outgoingVideo) {
+          if (outgoingVideo.currentTime) outgoingVideo.currentTime = 0;
+          outgoingVideo.classList.remove("is-playing");
         }
       }
     } catch {
@@ -116,18 +118,20 @@
     }
   }
 
-  function prepareVideo() {
-    if (video && !video.src) video.src = featured[videoIndex].carouselVideo;
+  function prepareVideo(index) {
+    const video = videos.get(index);
+    if (video && !video.src) video.src = featured[index].carouselVideo;
   }
 
   function syncVideo() {
+    const video = videos.get(active);
     if (!video) return;
-    if (active !== videoIndex || !inView || document.hidden || reducedMotion.matches) {
+    if (!inView || document.hidden || reducedMotion.matches) {
       video.pause();
-      if (active === videoIndex) video.classList.remove("is-playing");
+      video.classList.remove("is-playing");
       return;
     }
-    prepareVideo();
+    prepareVideo(active);
     if (video.paused && !video.ended) video.play().catch(() => {});
   }
 
@@ -137,9 +141,9 @@
     const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
     if (switching || !inView || document.hidden || reducedMotion.matches || focused) return;
     const next = (active + 1) % slides.length;
-    const interval = active === videoIndex ? videoInterval : rotationInterval;
+    const interval = videos.has(active) ? videoInterval : rotationInterval;
     slides[next].firstElementChild.loading = "eager";
-    if (next === videoIndex) prepareVideo();
+    prepareVideo(next);
     timer = setTimeout(() => select(next), Math.max(0, interval - elapsed));
   }
 

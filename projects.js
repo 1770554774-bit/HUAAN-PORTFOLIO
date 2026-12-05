@@ -71,6 +71,7 @@ window.portfolio = {
       },
       thumbnail: "assets/ut5/launch-title-thumb.webp",
       carouselCover: "assets/ut5/launch-title-slide.webp",
+      carouselVideo: "assets/ut5/launch-carousel.mp4",
       name: "UT5 Series",
       chinese: "NAVEE UT5 系列高端滑板车上市",
       chapter: "product",
