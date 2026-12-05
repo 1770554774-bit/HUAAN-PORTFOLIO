@@ -8,9 +8,9 @@
     "navee", "china-resources-tower", "t33-exhibition", "t33-wayfinding"
   ];
   const featured = picks.map((id) => projects.find((project) => project.id === id));
+  const rotationInterval = 3000;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let inView = false;
-  let hovered = false;
   let paused = reducedMotion.matches;
   let restartWithFocus = false;
   let active = 0;
@@ -58,6 +58,7 @@
     clearTimeout(timer);
     const incoming = slides[index];
     const image = incoming.firstElementChild;
+    let transitionStartedAt;
     try {
       image.loading = "eager";
       if (image.decode) await image.decode();
@@ -70,6 +71,7 @@
       active = index;
       incoming.classList.add("is-entering");
       incoming.hidden = false;
+      transitionStartedAt = performance.now();
       selectors[active].setAttribute("aria-pressed", "true");
 
       try {
@@ -94,16 +96,17 @@
     } finally {
       switching = false;
       if (requested !== active) select(requested);
-      else schedule();
+      else if (transitionStartedAt === undefined) schedule();
+      else schedule(Math.max(0, rotationInterval - (performance.now() - transitionStartedAt)));
     }
   }
 
-  function schedule() {
+  function schedule(delay = rotationInterval) {
     clearTimeout(timer);
-    const focused = carousel.contains(document.activeElement);
+    const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
     const explicitlyRestarted = restartWithFocus && document.activeElement === rotation;
-    if (switching || !inView || document.hidden || hovered || paused || (focused && !explicitlyRestarted)) return;
-    timer = setTimeout(() => select((active + 1) % slides.length), 5000);
+    if (switching || !inView || document.hidden || paused || (focused && !explicitlyRestarted)) return;
+    timer = setTimeout(() => select((active + 1) % slides.length), delay);
   }
 
   function updateRotation() {
@@ -117,17 +120,7 @@
     restartWithFocus = !paused;
     updateRotation();
   });
-  carousel.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") {
-      hovered = true;
-      schedule();
-    }
-  });
-  carousel.addEventListener("pointerleave", () => {
-    hovered = false;
-    schedule();
-  });
-  carousel.addEventListener("focusin", schedule);
+  carousel.addEventListener("focusin", () => schedule());
   carousel.addEventListener("focusout", () => {
     restartWithFocus = false;
     queueMicrotask(schedule);
@@ -136,7 +129,7 @@
     paused = event.matches;
     updateRotation();
   });
-  document.addEventListener("visibilitychange", schedule);
+  document.addEventListener("visibilitychange", () => schedule());
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
