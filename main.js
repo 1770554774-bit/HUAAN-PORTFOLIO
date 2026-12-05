@@ -29,9 +29,9 @@ let imageIndex = 0;
 let returnPath = "#work";
 let caseTrigger;
 
-function cover(project) {
+function cover(project, source = project.thumbnail ?? project.cover, loading = "lazy") {
   if (project.coverReady) {
-    return `<img src="${project.cover}" loading="lazy" alt="${project.coverAlt}">`;
+    return `<img src="${source}" loading="${loading}" decoding="async" alt="${project.coverAlt}">`;
   }
   return `<span aria-hidden="true" class="cover-art" data-art="${project.id}" style="--art-color:${project.color};--art-bg:${project.background}"></span>`;
 }
@@ -123,7 +123,7 @@ function renderCase(project) {
   const galleryOffset = project.coverReady ? 1 : 0;
   const gallery = activeGallery.slice(galleryOffset).map(([source, caption, , heading], index) => `
     ${heading ? `<h4 class="case-gallery-heading">${heading}</h4>` : ""}
-    <figure><button type="button" data-image="${index + galleryOffset}" aria-label="放大图片：${caption}"><img src="${source}" alt="${caption}" loading="lazy"></button><figcaption>${caption}</figcaption></figure>
+    <figure><button type="button" data-image="${index + galleryOffset}" aria-label="放大图片：${caption}"><img src="${source}" alt="${caption}" loading="lazy" decoding="async"></button><figcaption>${caption}</figcaption></figure>
   `).join("");
   const captions = project.gallery.map((image) => `<li>${image[1]}</li>`).join("");
   return `
@@ -132,7 +132,7 @@ function renderCase(project) {
     <p class="project-subtitle">${project.chinese}</p>
     ${project.chapter === "product" ? `<a class="project-series-link" href="${caseHash(launchSeries.id)}">查看新品系列发布</a>` : ""}
     ${project.coverReady
-      ? `<button class="project-visual project-cover" type="button" data-image="0" aria-label="放大封面">${cover(project)}</button>`
+      ? `<button class="project-visual project-cover" type="button" data-image="0" aria-label="放大封面">${cover(project, project.cover, "eager")}</button>`
       : `<div class="project-visual">${cover(project)}</div>`}
     <div class="project-description"><h3>项目概览</h3><div><p>${project.description}</p><p>${project.approach}</p>
     ${project.url ? `<a class="case-link" href="${project.url}" target="_blank" rel="noopener noreferrer">${project.linkLabel}</a>` : ""}</div></div>

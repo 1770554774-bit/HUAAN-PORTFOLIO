@@ -8,11 +8,12 @@
   <title>HUAAN</title>
   <link rel="icon" href="assets/huaan-orange-icon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="assets/huaan-orange-icon-64.png" type="image/png" sizes="64x64">
-  <link rel="preload" href="assets/hero-portrait.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="projects.js" defer></script>
-  <script src="main.js" defer></script>
-  <script src="featured-carousel.js?v=3" defer></script>
+  <link rel="preload" href="assets/hero-portrait-mobile.webp" as="image" media="(width <= 600px)">
+  <link rel="preload" href="assets/hero-portrait.webp" as="image" media="(width > 600px)">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="projects.js?v=2" defer></script>
+  <script src="main.js?v=2" defer></script>
+  <script src="featured-carousel.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">跳转至精选作品</a>
@@ -30,7 +31,10 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
-        <img class="hero-image" src="assets/hero-portrait.webp" alt="黑色背景下，身穿粉色衬衫、手持笔记本电脑的 HUAAN 3D 人像" fetchpriority="high">
+        <picture class="hero-media">
+          <source media="(width <= 600px)" srcset="assets/hero-portrait-mobile.webp">
+          <img class="hero-image" src="assets/hero-portrait.webp" alt="黑色背景下，身穿粉色衬衫、手持笔记本电脑的 HUAAN 3D 人像" fetchpriority="high">
+        </picture>
         <div class="hero-shade"></div>
         <div class="hero-top"><span><b></b> VISUAL DESIGN PORTFOLIO</span><span>PORTFOLIO<br>2026 EDITION</span></div>
         <div class="hero-body">
@@ -50,17 +54,17 @@
     <div class="logo-marquee" aria-hidden="true">
       <div class="logo-marquee-track">
         <ul class="logo-marquee-list">
-          <li><img src="assets/marquee/transsion.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/t33.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/navee.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/dreame.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/syinix.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/plena.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/palup.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/china-resources-tower.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/galaxy-twin-towers.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/bay-stream-tower.png?v=2" alt="" loading="lazy" decoding="async"></li>
-          <li><img src="assets/marquee/stars-organization.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/transsion.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/t33.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/navee.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/dreame.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/syinix.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/plena.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/palup.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/china-resources-tower.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/galaxy-twin-towers.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/bay-stream-tower.webp" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/stars-organization.webp" alt="" loading="lazy" decoding="async"></li>
         </ul>
       </div>
     </div>

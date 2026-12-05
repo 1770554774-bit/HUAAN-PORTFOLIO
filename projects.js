@@ -9,6 +9,8 @@ window.portfolio = {
   projects: [
     {
       id: "navee-ut5",
+      thumbnail: "assets/ut5/launch-title-thumb.webp",
+      carouselCover: "assets/ut5/launch-title-slide.webp",
       name: "UT5 Series",
       chinese: "NAVEE UT5 系列高端滑板车上市",
       chapter: "product",
@@ -38,6 +40,7 @@ window.portfolio = {
     },
     {
       id: "navee-k100",
+      thumbnail: "assets/k100/family-ride-thumb.webp",
       name: "K100 Series",
       chinese: "NAVEE K100 系列儿童滑板车上市",
       chapter: "product",
@@ -65,6 +68,7 @@ window.portfolio = {
     },
     {
       id: "navee-exo-s",
+      thumbnail: "assets/exo-s/cover-thumb.webp",
       name: "EXO S",
       chinese: "NAVEE EXO S 系列助行外骨骼上市",
       chapter: "product",
@@ -107,6 +111,7 @@ window.portfolio = {
     },
     {
       id: "navee-xt5",
+      thumbnail: "assets/xt5/cover-thumb.webp",
       name: "XT5 Series",
       chinese: "NAVEE XT5 系列高端滑板车上市",
       chapter: "product",
@@ -133,6 +138,7 @@ window.portfolio = {
     },
     {
       id: "navee-kg05",
+      thumbnail: "assets/kg05/riding-cover-v3-thumb.webp",
       name: "KG05",
       chinese: "NAVEE KG05 电动自行车新品发布",
       chapter: "product",
@@ -162,6 +168,7 @@ window.portfolio = {
     },
     {
       id: "navee-wolf-x",
+      thumbnail: "assets/wolf-x/cover-thumb.webp",
       name: "Wolf X",
       chinese: "Wolf X 电动自行车新品发布",
       chapter: "product",
@@ -183,6 +190,8 @@ window.portfolio = {
     },
     {
       id: "t33",
+      thumbnail: "assets/t33/cover-thumb.webp",
+      carouselCover: "assets/t33/cover-slide.webp",
       name: "T33",
       chinese: "T33 品牌视觉识别手册",
       chapter: "brand",
@@ -223,6 +232,8 @@ window.portfolio = {
     },
     {
       id: "transsion",
+      thumbnail: "assets/transsion/brand-applications-thumb.webp",
+      carouselCover: "assets/transsion/brand-applications-slide.webp",
       name: "Transsion",
       chinese: "传音集团视觉识别系统升级",
       chapter: "brand",
@@ -250,6 +261,8 @@ window.portfolio = {
     },
     {
       id: "navee",
+      thumbnail: "assets/navee/cover-thumb.webp",
+      carouselCover: "assets/navee/cover-slide.webp",
       name: "NAVEE",
       chinese: "追觅科技视觉识别系统升级",
       chapter: "brand",
@@ -295,6 +308,7 @@ window.portfolio = {
     },
     {
       id: "stars-organization",
+      thumbnail: "assets/stars-organization/cover-blue-gradient-thumb.webp",
       name: "辰星会",
       chinese: "辰星会品牌视觉识别",
       chapter: "brand",
@@ -340,6 +354,8 @@ window.portfolio = {
     },
     {
       id: "syinix",
+      thumbnail: "assets/syinix/brand-applications-thumb.webp",
+      carouselCover: "assets/syinix/brand-applications-slide.webp",
       name: "SYINIX",
       chinese: "SYINIX 品牌视觉识别",
       chapter: "brand",
@@ -370,6 +386,8 @@ window.portfolio = {
     },
     {
       id: "china-resources-tower",
+      thumbnail: "assets/china-resources-tower/cover-paper-packaging-thumb.webp",
+      carouselCover: "assets/china-resources-tower/cover-paper-packaging-slide.webp",
       name: "春笋",
       chinese: "中国华润大厦（春笋）品牌视觉全案",
       chapter: "brand",
@@ -419,6 +437,7 @@ window.portfolio = {
     },
     {
       id: "galaxy-twin-towers",
+      thumbnail: "assets/galaxy-twin-towers/cover-embossed-thumb.webp",
       name: "星河双塔",
       chinese: "星河双塔品牌视觉全案",
       chapter: "brand",
@@ -462,6 +481,7 @@ window.portfolio = {
     },
     {
       id: "suhe-centre",
+      thumbnail: "assets/suhe-centre/cover-building-kv-thumb.webp",
       name: "华润苏河湾中心",
       chinese: "华润苏河湾中心品牌推广视觉",
       chapter: "brand",
@@ -498,6 +518,7 @@ window.portfolio = {
     },
     {
       id: "plena-brand",
+      thumbnail: "assets/plena-brand/lockup-grid-thumb.webp",
       aliases: ["plena-launch"],
       name: "PLENA",
       chinese: "PLENA 品牌视觉识别",
@@ -535,6 +556,7 @@ window.portfolio = {
     },
     {
       id: "bay-stream-tower",
+      thumbnail: "assets/bay-stream-tower/cover-thumb.webp",
       name: "湾流大厦",
       chinese: "深城投湾流大厦品牌定位与视觉识别",
       chapter: "brand",
@@ -578,6 +600,7 @@ window.portfolio = {
     },
     {
       id: "cr-tower-exhibition",
+      thumbnail: "assets/cr-tower-exhibition/sunlit-gallery-cover-thumb.webp",
       name: "春笋摄影展",
       chinese: "中国华润大厦「向心而行」主题影像展",
       chapter: "exhibition",
@@ -605,6 +628,8 @@ window.portfolio = {
     },
     {
       id: "t33-exhibition",
+      thumbnail: "assets/portfolio-2026/page-38-thumb.webp",
+      carouselCover: "assets/portfolio-2026/page-38-slide.webp",
       name: "筑梦前行",
       chinese: "传音 T33 全时中心「筑梦前行」展览",
       chapter: "exhibition",
@@ -627,6 +652,7 @@ window.portfolio = {
     },
     {
       id: "navee-silicon-valley",
+      thumbnail: "assets/portfolio-2026/page-39-thumb.webp",
       name: "NAVEE 硅谷展",
       chinese: "NAVEE 硅谷展会",
       chapter: "exhibition",
@@ -662,6 +688,7 @@ window.portfolio = {
     },
     {
       id: "sensory-park",
+      thumbnail: "assets/sensory-park/cover-thumb.webp",
       name: "超感公园",
       chinese: "T33「超感公园 · 艺术可视」主题展",
       chapter: "exhibition",
@@ -688,6 +715,7 @@ window.portfolio = {
     },
     {
       id: "transsion-office-wayfinding",
+      thumbnail: "assets/portfolio-2026/page-42-thumb.webp",
       name: "Transsion 办公导视",
       chinese: "传音集团统一办公环境导视",
       chapter: "wayfinding",
@@ -705,6 +733,7 @@ window.portfolio = {
     },
     {
       id: "transsion-tzone",
+      thumbnail: "assets/portfolio-2026/page-46-thumb.webp",
       name: "T.zone 园区导视",
       chinese: "传音 T.zone 工厂园区环境导视",
       chapter: "wayfinding",
@@ -721,6 +750,8 @@ window.portfolio = {
     },
     {
       id: "t33-wayfinding",
+      thumbnail: "assets/portfolio-2026/page-49-thumb.webp",
+      carouselCover: "assets/portfolio-2026/page-49-slide.webp",
       aliases: ["t-lux-wayfinding"],
       name: "T33 大厦导视",
       chinese: "T33 大楼商用独立办公环境导视",

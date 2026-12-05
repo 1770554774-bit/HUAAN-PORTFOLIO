@@ -22,7 +22,7 @@
     link.setAttribute("aria-label", "查看 " + project.chinese);
     link.hidden = index !== 0;
     const image = document.createElement("img");
-    image.src = project.featuredCover ?? project.cover;
+    image.src = project.carouselCover ?? project.featuredCover ?? project.cover;
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
@@ -102,7 +102,9 @@
     clearTimeout(timer);
     const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
     if (switching || !inView || document.hidden || reducedMotion.matches || focused) return;
-    timer = setTimeout(() => select((active + 1) % slides.length), delay);
+    const next = (active + 1) % slides.length;
+    slides[next].firstElementChild.loading = "eager";
+    timer = setTimeout(() => select(next), delay);
   }
 
   carousel.addEventListener("focusin", () => schedule());
