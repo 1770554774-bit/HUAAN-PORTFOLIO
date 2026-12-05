@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="吴华恩的视觉设计作品集，收录新品上市、品牌视觉识别、创意展会与环境导视项目。">
+  <title>HUAAN</title>
+  <link rel="icon" href="assets/huaan-orange-icon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/huaan-orange-icon-64.png" type="image/png" sizes="64x64">
+  <link rel="preload" href="assets/hero-portrait.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="featured-carousel.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">跳转至精选作品</a>
+  <header class="site-header" id="top">
+    <a class="wordmark expandable-wordmark" href="#top" aria-label="HUAAN 首页"><span class="header-wordmark" aria-hidden="true">H<span class="wordmark-rest">UAAN</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="#work">作品<span> / WORK</span></a>
+      <a href="#about">关于<span> / ABOUT</span></a>
+      <a href="#archive">归档<span> / INDEX</span></a>
+    </nav>
+    <a class="talk" href="#contact"><span></span> 联系合作</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-frame">
+        <img class="hero-image" src="assets/hero-portrait.webp" alt="黑色背景下，身穿粉色衬衫、手持笔记本电脑的 HUAAN 3D 人像" fetchpriority="high">
+        <div class="hero-shade"></div>
+        <div class="hero-top"><span><b></b> VISUAL DESIGN PORTFOLIO</span><span>PORTFOLIO<br>2026 EDITION</span></div>
+        <div class="hero-body">
+          <div class="hero-type">
+            <p>SELECTED WORKS <span>2026 EDITION</span></p>
+            <h1 id="hero-title">HUAAN <span>PORTFOLIO</span></h1>
+          </div>
+          <div class="hero-intro"><span class="hero-intro-line"></span><p>吴华恩<br>资深视觉设计师 <span class="profile-tag">AIGC</span></p><small>BRAND · PRODUCT · SPACE</small><a class="hero-feature" href="#project/t33">精选案例 / T33</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-carousel" id="films" aria-label="精选项目封面轮播">
+      <div class="featured-controls" role="group" aria-label="切换精选项目" hidden>
+        <button class="featured-rotation" type="button" aria-label="暂停轮播"><span aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <div class="logo-marquee" aria-hidden="true">
+      <div class="logo-marquee-track">
+        <ul class="logo-marquee-list">
+          <li><img src="assets/marquee/transsion.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/t33.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/navee.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/dreame.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/syinix.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/plena.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/palup.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/china-resources-tower.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/galaxy-twin-towers.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/bay-stream-tower.png?v=2" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="assets/marquee/stars-organization.png?v=2" alt="" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="work shell" id="work" aria-labelledby="work-title">
+      <div class="section-kicker reveal"><span>(01) &nbsp; 精选作品</span><span>WORK / FOUR CHAPTERS</span></div>
+      <div class="section-heading reveal"><h2 id="work-title">Selected<span>.</span><br>Works</h2><div class="section-aside"><p>从产品发布到空间体验，<br>按四个篇章浏览项目。</p></div></div>
+      <div class="chapters" id="chapters" role="tablist" aria-label="作品篇章"></div>
+      <div id="chapter-panel" role="tabpanel">
+      <div class="chapter-empty" id="chapter-empty" hidden></div>
+      <div class="work-grid" id="work-grid" aria-label="精选作品列表"></div>
+      </div>
+    </section>
+
+    <section class="about shell" id="about" aria-labelledby="about-title">
+      <div class="section-kicker reveal"><span>(02) &nbsp; 关于</span><span>ABOUT / RÉSUMÉ</span></div>
+      <div class="about-grid">
+        <figure class="about-portrait reveal">
+          <img src="assets/about-portrait.webp" alt="吴华恩的正面 3D 人像，身穿粉色衬衫并手持笔记本电脑" width="1800" height="1041" loading="lazy">
+        </figure>
+        <div class="about-intro reveal">
+          <p class="about-copy">我的设计工作覆盖新品上市、品牌识别、国际展会、综合体营销美陈，以及总部大厦与产业园区导视。我协调设计团队、供应商和制作工厂，把控从概念设计、深化打样到现场搭建的各个环节。</p>
+          <div class="about-profile">
+            <div class="about-identity">
+              <h2 id="about-title">吴华恩<span>.</span></h2>
+              <p class="about-role">资深视觉设计师</p>
+            </div>
+            <dl class="about-stats">
+              <div><dt>设计工作经验</dt><dd>9<small> 年</small></dd></div>
+              <div><dt>商业空间与品牌落地经验</dt><dd>5+<small> 年</small></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="resume">
+        <section class="resume-experience reveal" aria-labelledby="experience-title">
+          <h3 class="resume-title" id="experience-title">工作经历 <span>EXPERIENCE</span></h3>
+          <div class="practice">
+            <details open>
+              <summary><strong>坦途 NAVEE（追觅科技）</strong><span>品牌视觉设计</span><span class="resume-dates"><time datetime="2025-04">2025.04</time>–<time datetime="2026-10">2026.10</time></span></summary>
+              <p>统筹品牌与产品视觉体系、新品包装、海外展会与终端空间设计。完成 NAVEE 品牌视觉升级，负责美洲区域代言人发布主视觉及宣传物料，以及美洲多系列电动滑板车、电动自行车从 0 到 1 的上市视觉。统筹 CES、IFA、硅谷新品发布会的展台与美陈，协调拍摄、打样、量产和搭建交付。</p>
+            </details>
+            <details>
+              <summary><strong>传音控股</strong><span>品牌设计主管</span><span class="resume-dates"><time datetime="2022-03">2022.03</time>–<time datetime="2024-03">2024.03</time></span></summary>
+              <p>统筹外部团队完成传音集团品牌视觉更新。作为 T33 总部大厦项目的设计执行总设计师，独立设计大厦标志，主导大厦导视系统的交付，并负责重庆工厂园区导视的规划、设计与现场跟进。</p>
+            </details>
+            <details>
+              <summary><strong>花芙科技</strong><span>品牌视觉设计</span><span class="resume-dates"><time datetime="2024-03">2024.03</time>–<time datetime="2025-04">2025.04</time></span></summary>
+              <p>负责主品牌与新品发布视觉落地，面向美洲市场开展产品外观 ID 设计、包装定制及海外社媒视觉内容运营，同时统筹线下展会与终端陈列。</p>
+            </details>
+            <details>
+              <summary><strong>平衡传扬</strong><span>品牌视觉设计</span><span class="resume-dates"><time datetime="2021-04">2021.04</time>–<time datetime="2022-03">2022.03</time></span></summary>
+              <p>服务中国华润大厦（春笋）、星河集团、大百汇集团及传音 T33 大厦前期品牌项目。负责品牌推广、主视觉、画册、户外广告与前期导视方案，并对接线下制作。</p>
+            </details>
+            <details>
+              <summary><strong>首脑集团 SUNNOW</strong><span>主视觉设计</span><span class="resume-dates"><time datetime="2019-03">2019.03</time>–<time datetime="2021-04">2021.04</time></span></summary>
+              <p>负责主品牌及门店发布视觉，参与集团品牌形象更新、风格定调和大型活动设计，交付日常宣传、主视觉、物料及项目提案。</p>
+            </details>
+          </div>
+        </section>
+        <div class="resume-side reveal">
+          <section aria-labelledby="honors-title">
+            <h3 class="resume-title" id="honors-title">荣誉 <span>HONORS</span></h3>
+            <ul class="resume-list">
+              <li><time datetime="2024">2024</time><span>柏林设计大奖 · 金奖</span></li>
+              <li><time datetime="2023">2023</time><span>柏林设计大奖 · 银奖</span></li>
+              <li><time datetime="2022">2022</time><span>最佳雇主品牌平面设计奖</span></li>
+            </ul>
+          </section>
+          <section aria-labelledby="education-title">
+            <h3 class="resume-title" id="education-title">教育 <span>EDUCATION</span></h3>
+            <p class="resume-education"><strong>深圳大学</strong><span>平面艺术设计 · 本科 · 2017 年毕业</span></p>
+          </section>
+          <section aria-labelledby="skills-title">
+            <h3 class="resume-title" id="skills-title">设计工具 <span>TOOLS</span></h3>
+            <ul class="resume-tools"><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Premiere</li><li>After Effects</li><li>C4D</li><li>Gemini</li><li>ChatGPT</li></ul>
+          </section>
+        </div>
+      </div>
+      <section class="resume-projects reveal" aria-labelledby="resume-projects-title">
+        <h3 class="resume-title" id="resume-projects-title">代表项目 <span>SELECTED PROJECTS</span></h3>
+        <ul>
+          <li><a href="#project/navee"><strong>追觅科技 NAVEE</strong><span>品牌视觉升级</span></a></li>
+          <li><strong>NAVEE 旗舰新品上市</strong><span>发布视觉全案</span></li>
+          <li><a href="#project/transsion"><strong>传音控股</strong><span>品牌视觉升级</span></a></li>
+          <li><a href="#project/t33"><strong>传音大厦 T33</strong><span>品牌视觉全案</span></a></li>
+          <li><a href="#project/china-resources-tower"><strong>中国华润大厦（春笋）</strong><span>品牌视觉全案</span></a></li>
+          <li><a href="#project/galaxy-twin-towers"><strong>星河双塔</strong><span>品牌视觉全案</span></a></li>
+          <li><strong>大百汇集团</strong><span>营销视觉推广</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="archive shell" id="archive" aria-labelledby="archive-title">
+      <div class="section-kicker reveal"><span>(03) &nbsp; 作品归档</span><span>PROJECT INDEX</span></div>
+      <div class="section-heading reveal"><h2 id="archive-title">Index<span>.</span></h2><p class="archive-note">按项目浏览 / BROWSE PROJECTS</p></div>
+      <div class="archive-list" id="archive-list"></div>
+      <div class="archive-preview" aria-hidden="true"><img alt=""></div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="shell">
+      <div class="section-kicker reveal"><span>(04) &nbsp; 联系</span><span>CONTACT / COLLABORATION</span></div>
+      <div class="contact-body reveal"><div><p>有一个想法？</p><h2>Let's talk<span>.</span></h2></div><button type="button" id="contact-button" aria-haspopup="dialog">联系合作</button></div>
+      <div class="footer-bottom"><a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> FORM / FIELD</a><span>© 2026 吴华恩</span><a href="#top">回到顶部 ↑</a></div>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-title">
+    <div class="project-surface" id="project-surface">
+      <header class="project-header"><a class="wordmark expandable-wordmark" href="#work" id="project-home" aria-label="HUAAN Portfolio，返回精选作品"><span class="header-wordmark" aria-hidden="true">H<span class="wordmark-rest">UAAN</span></span> Portfolio</a><button type="button" id="project-close" autofocus>关闭 <span aria-hidden="true">×</span></button></header>
+      <div id="project-content"></div>
+    </div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="项目图片查看器">
+    <button class="lightbox-close" type="button" autofocus aria-label="关闭大图">×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <div class="lightbox-controls"><button type="button" data-image-step="-1" aria-label="上一张图">←</button><output aria-live="polite"></output><button type="button" data-image-step="1" aria-label="下一张图">→</button></div>
+  </dialog>
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <button type="button" id="contact-close" aria-label="关闭联系方式" autofocus>×</button>
+    <h2 id="contact-title">联系吴华恩</h2>
+    <dl class="contact-links">
+      <div><dt>电子邮件</dt><dd><a href="mailto:1770554774@qq.com">1770554774@qq.com</a></dd></div>
+      <div><dt>电话 · 微信同号</dt><dd><a href="tel:+8613538279947">135 3827 9947</a></dd></div>
+    </dl>
+  </dialog>
+</body>
+</html>
