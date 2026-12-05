@@ -14,6 +14,8 @@
   let requested = 0;
   let switching = false;
   let timer;
+  let video;
+  const videoIndex = featured.findIndex((project) => project.carouselVideo);
 
   const slides = featured.map((project, index) => {
     const link = document.createElement("a");
@@ -27,6 +29,17 @@
     image.loading = "lazy";
     image.decoding = "async";
     link.append(image);
+    if (index === videoIndex) {
+      video = document.createElement("video");
+      video.className = "featured-video";
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.setAttribute("aria-hidden", "true");
+      video.addEventListener("playing", () => video.classList.add("is-playing"));
+      video.addEventListener("error", () => video.classList.remove("is-playing"));
+      link.append(video);
+    }
     carousel.insertBefore(link, controls);
     return link;
   });
@@ -70,6 +83,7 @@
       incoming.hidden = false;
       transitionStartedAt = performance.now();
       selectors[active].setAttribute("aria-pressed", "true");
+      syncVideo();
 
       try {
         if (!reducedMotion.matches && incoming.animate) {
@@ -87,6 +101,10 @@
         outgoing.hidden = true;
         outgoing.inert = false;
         incoming.classList.remove("is-entering");
+        if (video && outgoing === slides[videoIndex]) {
+          if (video.currentTime) video.currentTime = 0;
+          video.classList.remove("is-playing");
+        }
       }
     } catch {
       if (requested === index) requested = active;
@@ -98,12 +116,29 @@
     }
   }
 
+  function prepareVideo() {
+    if (video && !video.src) video.src = featured[videoIndex].carouselVideo;
+  }
+
+  function syncVideo() {
+    if (!video) return;
+    if (active !== videoIndex || !inView || document.hidden || reducedMotion.matches) {
+      video.pause();
+      if (active === videoIndex) video.classList.remove("is-playing");
+      return;
+    }
+    prepareVideo();
+    if (video.paused && !video.ended) video.play().catch(() => {});
+  }
+
   function schedule(delay = rotationInterval) {
     clearTimeout(timer);
+    syncVideo();
     const focused = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
     if (switching || !inView || document.hidden || reducedMotion.matches || focused) return;
     const next = (active + 1) % slides.length;
     slides[next].firstElementChild.loading = "eager";
+    if (next === videoIndex) prepareVideo();
     timer = setTimeout(() => select(next), delay);
   }
 
